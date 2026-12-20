@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mg-semantic-rag
+    runtime: docker
+    region: frankfurt
+    plan: free
+    healthCheckPath: /v1/health
+    envVars:
+      - key: MG_WP_BASE_URL
+        value: https://www.metodogiuridico.it
+      - key: MG_CORS_ORIGINS
+        value: https://www.metodogiuridico.it,https://metodogiuridico.it
+      - key: MG_EMBED_BACKEND
+        value: hash_tfidf
+      - key: MG_RAG_LLM_PROVIDER
+        value: none
+      - key: MG_RATE_LIMIT_PER_MIN
+        value: "60"
